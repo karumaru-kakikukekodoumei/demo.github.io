@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双葉グローバル株式会社 | FUTABA GLOBAL Corporation</title>
+<meta name="description" content="双葉グローバル株式会社 - エネルギー、食品、金属、化学品など幅広い事業領域でグローバルに展開する総合商社">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0a3d62;
+  --dark-blue: #1e3799;
+  --gold: #f6b93b;
+  --gold-light: #f8c96b;
+  --white: #ffffff;
+  --off-white: #f7f9fc;
+  --gray-100: #e8ecf1;
+  --gray-200: #c5cdd8;
+  --gray-600: #6b7a8d;
+  --gray-800: #2c3e50;
+  --text: #1a1a2e;
+  --section-padding: clamp(80px, 10vw, 140px);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Inter', 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.8;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+/* ===== Navigation ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav.scrolled {
+  background: rgba(10, 61, 98, 0.97);
+  padding: 12px 40px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.nav-logo-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--navy);
+}
+
+.nav-logo-text {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+.nav-hamburger span {
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  transition: all 0.3s;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0a3d62 0%, #1e3799 25%, #0a3d62 50%, #142850 75%, #1e3799 100%);
+  background-size: 400% 400%;
+  animation: heroGradient 20s ease infinite;
+}
+
+@keyframes heroGradient {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 50%; }
+  50% { background-position: 100% 0%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(246, 185, 59, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(30, 55, 153, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(10, 61, 98, 0.4) 0%, transparent 50%);
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(246, 185, 59, 0.4);
+  border-radius: 50%;
+  animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 20px;
+  max-width: 900px;
+}
+
+.hero-label {
+  display: inline-block;
+  padding: 8px 24px;
+  border: 1px solid rgba(246, 185, 59, 0.4);
+  border-radius: 30px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeInUp 0.8s 0.5s forwards;
+}
+
+.hero-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero-title .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px) rotateX(90deg);
+  animation: charReveal 0.6s forwards;
+}
+
+@keyframes charReveal {
+  to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+}
+
+.hero-subtitle {
+  font-size: clamp(14px, 2vw, 18px);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 300;
+  letter-spacing: 4px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeInUp 0.8s 1.8s forwards;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  transition: all 0.4s;
+  opacity: 0;
+  animation: fadeInUp 0.8s 2.2s forwards;
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(246, 185, 59, 0.3);
+}
+
+.hero-cta-arrow {
+  transition: transform 0.3s;
+}
+
+.hero-cta:hover .hero-cta-arrow {
+  transform: translateX(4px);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  letter-spacing: 2px;
+  animation: fadeInUp 0.8s 2.6s forwards;
+  opacity: 0;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Section Common ===== */
+.section {
+  padding: var(--section-padding) 0;
+  position: relative;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.section-label {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.section-subtitle {
+  font-size: 15px;
+  color: var(--gray-600);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.9;
+}
+
+.section-dark {
+  background: linear-gradient(180deg, var(--navy) 0%, #0d2f4a 100%);
+  color: var(--white);
+}
+
+.section-dark .section-title { color: var(--white); }
+.section-dark .section-subtitle { color: rgba(255, 255, 255, 0.6); }
+
+/* ===== Scroll Animations ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ===== Business Section ===== */
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.business-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.business-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.business-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(10, 61, 98, 0.12);
+}
+
+.business-card-image {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.business-card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(10, 61, 98, 0.8));
+}
+
+.biz-energy { background: linear-gradient(135deg, #0a3d62, #1e3799, #f6b93b); }
+.biz-food { background: linear-gradient(135deg, #2d6a4f, #52b788, #d4a373); }
+.biz-metal { background: linear-gradient(135deg, #495057, #adb5bd, #f6b93b); }
+.biz-chemical { background: linear-gradient(135deg, #1e3799, #6c5ce7, #a29bfe); }
+.biz-infra { background: linear-gradient(135deg, #0a3d62, #2c3e50, #f6b93b); }
+.biz-digital { background: linear-gradient(135deg, #1e3799, #00cec9, #0a3d62); }
+
+.business-card-icon {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.business-card-body {
+  padding: 28px;
+}
+
+.business-card-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.business-card-en {
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.business-card-desc {
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.8;
+}
+
+/* ===== Global Map Section ===== */
+.globe-section {
+  background: linear-gradient(180deg, #060d1a 0%, var(--navy) 100%);
+  padding: var(--section-padding) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.globe-section .section-title { color: var(--white); }
+.globe-section .section-subtitle { color: rgba(255, 255, 255, 0.5); }
+
+.dot-map-container {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  aspect-ratio: 2 / 1;
+}
+
+.dot-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.dot-map-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(60, 1fr);
+  grid-template-rows: repeat(30, 1fr);
+  gap: 1px;
+  opacity: 0.15;
+}
+
+.map-dot {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.location-pin {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 20px rgba(246, 185, 59, 0.6);
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 5;
+}
+
+.location-pin::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 185, 59, 0.4);
+  animation: pingPulse 2s ease-out infinite;
+}
+
+@keyframes pingPulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.location-pin .pin-label {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(10, 61, 98, 0.9);
+  color: var(--white);
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.location-pin:hover .pin-label { opacity: 1; }
+
+/* Location positions */
+.pin-tokyo { top: 38%; left: 82%; }
+.pin-shanghai { top: 42%; left: 76%; }
+.pin-singapore { top: 58%; left: 72%; }
+.pin-london { top: 30%; left: 46%; }
+.pin-newyork { top: 36%; left: 24%; }
+.pin-dubai { top: 44%; left: 58%; }
+.pin-saopaulo { top: 68%; left: 30%; }
+.pin-sydney { top: 72%; left: 85%; }
+.pin-nairobi { top: 55%; left: 55%; }
+.pin-mumbai { top: 46%; left: 65%; }
+
+.globe-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(246, 185, 59, 0.08);
+  border-radius: 50%;
+  animation: orbitSpin 60s linear infinite;
+}
+
+.orbit-1 { width: 300px; height: 300px; }
+.orbit-2 { width: 500px; height: 500px; animation-duration: 90s; animation-direction: reverse; }
+.orbit-3 { width: 700px; height: 700px; animation-duration: 120s; }
+
+@keyframes orbitSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.global-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.global-stat {
+  text-align: center;
+  padding: 24px;
+  border: 1px solid rgba(246, 185, 59, 0.15);
+  border-radius: 12px;
+  background: rgba(246, 185, 59, 0.03);
+}
+
+.global-stat-number {
+  font-size: 14px;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.global-stat-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 4px;
+}
+
+/* ===== Numbers Section ===== */
+.numbers-section {
+  background: var(--off-white);
+  position: relative;
+}
+
+.numbers-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.number-item {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.number-value {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.number-unit {
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.number-label {
+  font-size: 14px;
+  color: var(--gray-600);
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* ===== Philosophy Section ===== */
+.philosophy-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.philosophy-visual {
+  position: relative;
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--navy), var(--dark-blue));
+}
+
+.philosophy-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(246, 185, 59, 0.2), transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(30, 55, 153, 0.4), transparent 50%);
+}
+
+.philosophy-visual-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+  letter-spacing: 16px;
+}
+
+.philosophy-quote {
+  font-family: 'Noto Sans JP', sans-serif;
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.6;
+}
+
+.philosophy-quote-mark {
+  color: var(--gold);
+  font-size: 36px;
+  line-height: 1;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.philosophy-text h3 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.philosophy-text p {
+  font-size: 15px;
+  color: var(--gray-600);
+  margin-bottom: 16px;
+  line-height: 2;
+}
+
+.philosophy-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.philosophy-value-tag {
+  padding: 8px 20px;
+  background: rgba(10, 61, 98, 0.06);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  border: 1px solid rgba(10, 61, 98, 0.1);
+}
+
+/* ===== Timeline Section ===== */
+.timeline-section {
+  background: var(--off-white);
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-left: 40px;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 7px;
+  top: 0;
+  width: 2px;
+  height: 0;
+  background: linear-gradient(to bottom, var(--gold), var(--navy));
+  transition: height 0.1s linear;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 48px;
+  padding-left: 32px;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -40px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--gold);
+  z-index: 2;
+  transition: all 0.3s;
+}
+
+.timeline-item.visible .timeline-dot {
+  background: var(--gold);
+  box-shadow: 0 0 15px rgba(246, 185, 59, 0.4);
+}
+
+.timeline-year {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.timeline-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.timeline-desc {
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.8;
+}
+
+/* ===== Recruit Section ===== */
+.recruit-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.recruit-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--dark-blue) 100%);
+}
+
+.recruit-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(246, 185, 59, 0.1), transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(30, 55, 153, 0.3), transparent 50%);
+}
+
+.recruit-content {
+  position: relative;
+  z-index: 2;
+}
+
+.recruit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.recruit-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 36px;
+  transition: all 0.4s;
+  backdrop-filter: blur(10px);
+}
+
+.recruit-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.recruit-card-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.recruit-card-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.recruit-card-desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+.recruit-cta-area {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.recruit-cta-text {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 24px;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(246, 185, 59, 0.3);
+}
+
+/* ===== Contact Section ===== */
+.contact-section {
+  background: var(--off-white);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.contact-info p {
+  font-size: 15px;
+  color: var(--gray-600);
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.contact-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--gray-800);
+}
+
+.contact-detail-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: rgba(10, 61, 98, 0.06);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.contact-form {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  transition: all 0.3s;
+  background: var(--white);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.08);
+}
+
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-submit {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--navy), var(--dark-blue));
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s;
+  letter-spacing: 1px;
+}
+
+.form-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(10, 61, 98, 0.2);
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: #060d1a;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 60px 0 32px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.footer-brand-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.footer-brand-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 2px;
+}
+
+.footer-desc {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.footer-col-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-back {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.3s;
+  font-size: 13px;
+}
+
+.footer-back:hover { opacity: 0.7; }
+
+/* ===== Parallax ===== */
+.parallax-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.parallax-layer {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(ellipse at center, rgba(246, 185, 59, 0.03), transparent 70%);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .philosophy-content { grid-template-columns: 1fr; gap: 40px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav.mobile-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(10, 61, 98, 0.98);
+    padding: 24px 40px;
+    gap: 20px;
+    backdrop-filter: blur(20px);
+  }
+  .nav { padding: 16px 24px; }
+  .nav.scrolled { padding: 12px 24px; }
+  .numbers-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .business-grid { grid-template-columns: 1fr; }
+  .recruit-grid { grid-template-columns: 1fr; }
+  .global-stats { grid-template-columns: 1fr 1fr; }
+  .philosophy-visual { height: 300px; }
+}
+
+@media (max-width: 480px) {
+  .numbers-grid { grid-template-columns: 1fr; gap: 0; }
+  .global-stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">双</div>
+    <span class="nav-logo-text">Futaba Global</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#business">事業紹介</a></li>
+    <li><a href="#global">グローバル展開</a></li>
+    <li><a href="#numbers">数字で見る双葉</a></li>
+    <li><a href="#philosophy">企業理念</a></li>
+    <li><a href="#history">沿革</a></li>
+    <li><a href="#recruit">採用情報</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== Hero Section ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-label">FUTABA GLOBAL CORPORATION</div>
+    <h1 class="hero-title" id="heroTitle"></h1>
+    <p class="hero-subtitle">世界を結び、未来を拓く総合商社</p>
+    <a href="#business" class="hero-cta">
+      事業を知る
+      <span class="hero-cta-arrow">&#8594;</span>
+    </a>
+  </div>
+  <div class="hero-scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== Business Section ===== -->
+<section class="section" id="business">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Business</div>
+      <h2 class="section-title">多角的な事業展開で<br>社会の未来を創る</h2>
+      <p class="section-subtitle">エネルギーから食品、先端素材まで。世界のバリューチェーンを横断し、持続可能な成長を実現します。</p>
+    </div>
+    <div class="business-grid">
+      <div class="business-card" data-delay="0">
+        <div class="business-card-image biz-energy">
+          <div class="business-card-icon">&#9889;</div>
+        </div>
+        <div class="business-card-body">
+          <div class="business-card-title">エネルギー事業</div>
+          <div class="business-card-en">Energy</div>
+          <p class="business-card-desc">石油・天然ガスの権益開発から再生可能エネルギーまで、安定的なエネルギー供給と脱炭素社会の実現に貢献します。</p>
+        </div>
+      </div>
+      <div class="business-card" data-delay="100">
+        <div class="business-card-image biz-food">
+          <div class="business-card-icon">&#127806;</div>
+        </div>
+        <div class="business-card-body">
+          <div class="business-card-title">食品・生活産業</div>
+          <div class="business-card-en">Food &amp; Consumer</div>
+          <p class="business-card-desc">穀物・食品原料のグローバル調達から食品加工・流通まで、食の安全と安定供給を支えるバリューチェーンを構築。</p>
+        </div>
+      </div>
+      <div class="business-card" data-delay="200">
+        <div class="business-card-image biz-metal">
+          <div class="business-card-icon">&#9881;</div>
+        </div>
+        <div class="business-card-body">
+          <div class="business-card-title">金属資源</div>
+          <div class="business-card-en">Metals &amp; Minerals</div>
+          <p class="business-card-desc">鉄鉱石・銅・レアメタルなどの資源開発・トレーディングを通じ、産業の基盤となる素材を世界に届けます。</p>
+        </div>
+      </div>
+      <div class="business-card" data-delay="300">
+        <div class="business-card-image biz-chemical">
+          <div class="business-card-icon">&#9883;</div>
+        </div>
+        <div class="business-card-body">
+          <div class="business-card-title">化学品</div>
+          <div class="business-card-en">Chemicals</div>
+          <p class="business-card-desc">基礎化学品から高機能素材まで、幅広い化学品のトレーディングと事業投資で産業のイノベーションを推進。</p>
+        </div>
+      </div>
+      <div class="business-card" data-delay="400">
+        <div class="business-card-image biz-infra">
+          <div class="business-card-icon">&#127961;</div>
+        </div>
+        <div class="business-card-body">
+          <div class="business-card-title">インフラ・プロジェクト</div>
+          <div class="business-card-en">Infrastructure</div>
+          <p class="business-card-desc">電力・交通・都市開発などの大型インフラプロジェクトをグローバルに展開。社会の基盤づくりに貢献します。</p>
+        </div>
+      </div>
+      <div class="business-card" data-delay="500">
+        <div class="business-card-image biz-digital">
+          <div class="business-card-icon">&#128187;</div>
+        </div>
+        <div class="business-card-body">
+          <div class="business-card-title">デジタル・新領域</div>
+          <div class="business-card-en">Digital &amp; Innovation</div>
+          <p class="business-card-desc">AI・DX・フィンテック・ヘルスケアなど、次世代の成長領域へ積極投資。テクノロジーで新たな価値を創出。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Global Section ===== -->
+<section class="globe-section section" id="global">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Global Network</div>
+      <h2 class="section-title">世界63カ国に広がる<br>グローバルネットワーク</h2>
+      <p class="section-subtitle">6大陸をカバーする拠点網で、現地に根ざしたビジネスをグローバルに展開しています。</p>
+    </div>
+    <div class="dot-map-container reveal">
+      <div class="dot-map" id="dotMap">
+        <div class="globe-orbit orbit-1"></div>
+        <div class="globe-orbit orbit-2"></div>
+        <div class="globe-orbit orbit-3"></div>
+        <!-- Location Pins -->
+        <div class="location-pin pin-tokyo"><span class="pin-label">東京本社</span></div>
+        <div class="location-pin pin-shanghai"><span class="pin-label">上海</span></div>
+        <div class="location-pin pin-singapore"><span class="pin-label">シンガポール</span></div>
+        <div class="location-pin pin-london"><span class="pin-label">ロンドン</span></div>
+        <div class="location-pin pin-newyork"><span class="pin-label">ニューヨーク</span></div>
+        <div class="location-pin pin-dubai"><span class="pin-label">ドバイ</span></div>
+        <div class="location-pin pin-saopaulo"><span class="pin-label">サンパウロ</span></div>
+        <div class="location-pin pin-sydney"><span class="pin-label">シドニー</span></div>
+        <div class="location-pin pin-nairobi"><span class="pin-label">ナイロビ</span></div>
+        <div class="location-pin pin-mumbai"><span class="pin-label">ムンバイ</span></div>
+      </div>
+      <!-- Connection lines via SVG -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;" viewBox="0 0 900 450" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:rgba(246,185,59,0.3)"/>
+            <stop offset="50%" style="stop-color:rgba(246,185,59,0.6)"/>
+            <stop offset="100%" style="stop-color:rgba(246,185,59,0.3)"/>
+          </linearGradient>
+        </defs>
+        <path d="M738,171 Q600,100 414,135" fill="none" stroke="url(#lineGrad)" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+        <path d="M738,171 Q700,250 648,261" fill="none" stroke="url(#lineGrad)" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+        <path d="M414,135 Q350,200 216,162" fill="none" stroke="url(#lineGrad)" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+        <path d="M216,162 Q250,250 270,306" fill="none" stroke="url(#lineGrad)" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+        <path d="M522,198 Q560,250 585,292.5" fill="none" stroke="url(#lineGrad)" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+        <path d="M738,171 Q750,250 765,324" fill="none" stroke="url(#lineGrad)" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+        <path d="M684,189 Q620,220 585,292.5" fill="none" stroke="url(#lineGrad)" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="global-stats reveal">
+      <div class="global-stat">
+        <div class="global-stat-number">63カ国</div>
+        <div class="global-stat-label">展開国数</div>
+      </div>
+      <div class="global-stat">
+        <div class="global-stat-number">128拠点</div>
+        <div class="global-stat-label">海外オフィス</div>
+      </div>
+      <div class="global-stat">
+        <div class="global-stat-number">1,200+</div>
+        <div class="global-stat-label">グループ会社</div>
+      </div>
+      <div class="global-stat">
+        <div class="global-stat-number">45,000人</div>
+        <div class="global-stat-label">海外従業員</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Numbers Section ===== -->
+<section class="section numbers-section" id="numbers">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Facts &amp; Figures</div>
+      <h2 class="section-title">数字で見る双葉グローバル</h2>
+      <p class="section-subtitle">創業から80年以上。確かな実績がグローバルな信頼を支えています。</p>
+    </div>
+    <div class="numbers-grid">
+      <div class="number-item reveal">
+        <div class="number-value"><span class="counter" data-target="12.8">0</span></div>
+        <div class="number-unit">兆円</div>
+        <div class="number-label">連結収益（2025年度）</div>
+      </div>
+      <div class="number-item reveal">
+        <div class="number-value"><span class="counter" data-target="63">0</span></div>
+        <div class="number-unit">カ国</div>
+        <div class="number-label">グローバル展開</div>
+      </div>
+      <div class="number-item reveal">
+        <div class="number-value"><span class="counter" data-target="78000" data-format="comma">0</span></div>
+        <div class="number-unit">人</div>
+        <div class="number-label">連結従業員数</div>
+      </div>
+      <div class="number-item reveal">
+        <div class="number-value"><span class="counter" data-target="83">0</span></div>
+        <div class="number-unit">年</div>
+        <div class="number-label">創業からの歩み</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Philosophy Section ===== -->
+<section class="section" id="philosophy">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Philosophy</div>
+      <h2 class="section-title">企業理念</h2>
+    </div>
+    <div class="philosophy-content">
+      <div class="philosophy-visual reveal-left">
+        <div class="philosophy-visual-text">双葉グローバル</div>
+        <div class="philosophy-quote">
+          <span class="philosophy-quote-mark">&ldquo;</span>
+          つなぐ力で、<br>世界を豊かに。
+        </div>
+      </div>
+      <div class="philosophy-text reveal-right">
+        <h3>The Power of Connection</h3>
+        <p>双葉グローバルは、人と人、国と国、産業と産業をつなぐことで、持続可能な社会の実現と新たな価値の創造を目指します。</p>
+        <p>1943年の創業以来、私たちは常に「現場主義」を貫き、世界各地のパートナーとともに歩んできました。変化の激しい時代においても、誠実さと挑戦する心を忘れず、次の世代に豊かな未来を届けます。</p>
+        <div class="philosophy-values">
+          <span class="philosophy-value-tag">誠実</span>
+          <span class="philosophy-value-tag">挑戦</span>
+          <span class="philosophy-value-tag">共創</span>
+          <span class="philosophy-value-tag">持続可能性</span>
+          <span class="philosophy-value-tag">現場主義</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Timeline Section ===== -->
+<section class="section timeline-section" id="history">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">History</div>
+      <h2 class="section-title">沿革</h2>
+      <p class="section-subtitle">80年以上にわたる挑戦と成長の軌跡。</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="timeline-line" id="timelineLine"></div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1943</div>
+        <div class="timeline-title">双葉物産株式会社 設立</div>
+        <div class="timeline-desc">大阪にて繊維・雑貨の輸出入商社として創業。戦後復興に向けた物資調達に尽力。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1956</div>
+        <div class="timeline-title">東京本社移転、金属資源部門を新設</div>
+        <div class="timeline-desc">鉄鉱石・非鉄金属の取扱いを開始。高度経済成長期の産業需要に応える。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1968</div>
+        <div class="timeline-title">ニューヨーク事務所開設</div>
+        <div class="timeline-desc">初の海外拠点として米国進出。グローバル展開の礎を築く。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1975</div>
+        <div class="timeline-title">エネルギー事業本部設立</div>
+        <div class="timeline-desc">中東・東南アジアでの石油・LNGプロジェクトに参画。エネルギー商社としての地位を確立。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1988</div>
+        <div class="timeline-title">双葉グローバル株式会社に社名変更</div>
+        <div class="timeline-desc">事業の多角化・国際化を反映し、社名を刷新。東証一部上場を果たす。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2001</div>
+        <div class="timeline-title">食品・生活産業部門を強化</div>
+        <div class="timeline-desc">穀物メジャーとの戦略提携、国内食品メーカーへの出資により、食品バリューチェーンを拡充。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2015</div>
+        <div class="timeline-title">再生可能エネルギー事業を本格始動</div>
+        <div class="timeline-desc">太陽光・風力・水素エネルギーへの大規模投資を開始。脱炭素経営を宣言。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2023</div>
+        <div class="timeline-title">デジタル・新領域事業部 新設</div>
+        <div class="timeline-desc">AI・DX・フィンテック分野への投資を加速。スタートアップとのCVCファンドを設立。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2026</div>
+        <div class="timeline-title">連結収益12兆円を達成</div>
+        <div class="timeline-desc">全事業セグメントの成長により過去最高収益を更新。グローバル63カ国の拠点網を確立。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Recruit Section ===== -->
+<section class="section recruit-section section-dark" id="recruit">
+  <div class="recruit-bg"></div>
+  <div class="container recruit-content">
+    <div class="section-header reveal">
+      <div class="section-label">Careers</div>
+      <h2 class="section-title">採用情報</h2>
+      <p class="section-subtitle">世界を舞台に、あなたの可能性を解き放とう。</p>
+    </div>
+    <div class="recruit-grid">
+      <div class="recruit-card reveal">
+        <div class="recruit-card-icon">&#127758;</div>
+        <div class="recruit-card-title">グローバルキャリア</div>
+        <p class="recruit-card-desc">入社3年以内に約70%が海外赴任を経験。世界63カ国のフィールドで、若手から裁量を持って働けます。</p>
+      </div>
+      <div class="recruit-card reveal">
+        <div class="recruit-card-icon">&#128218;</div>
+        <div class="recruit-card-title">育成プログラム</div>
+        <p class="recruit-card-desc">MBA留学制度、語学研修、次世代リーダー育成プログラムなど、成長を支える制度が充実しています。</p>
+      </div>
+      <div class="recruit-card reveal">
+        <div class="recruit-card-icon">&#128161;</div>
+        <div class="recruit-card-title">新規事業創出</div>
+        <p class="recruit-card-desc">社内起業制度「FUTABA Lab」を通じ、社員のアイデアから新規事業を立ち上げ。挑戦する風土が根付いています。</p>
+      </div>
+    </div>
+    <div class="recruit-cta-area reveal">
+      <p class="recruit-cta-text">新卒採用・キャリア採用のエントリーを受付中です。</p>
+      <a href="#contact" class="btn-gold">
+        採用情報を見る
+        <span>&#8594;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact Section ===== -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">お問い合わせ</h2>
+      <p class="section-subtitle">事業に関するご質問、取引のご相談など、お気軽にお問い合わせください。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <h3>双葉グローバル株式会社</h3>
+        <p>FUTABA GLOBAL Corporation</p>
+        <ul class="contact-details">
+          <li>
+            <div class="contact-detail-icon">&#128205;</div>
+            <div>
+              <strong>本社</strong><br>
+              〒100-0005<br>
+              東京都千代田区丸の内一丁目1番1号<br>
+              双葉グローバルビルディング
+            </div>
+          </li>
+          <li>
+            <div class="contact-detail-icon">&#128222;</div>
+            <div>
+              <strong>代表電話</strong><br>
+              03-XXXX-XXXX（平日 9:00〜17:30）
+            </div>
+          </li>
+          <li>
+            <div class="contact-detail-icon">&#9993;</div>
+            <div>
+              <strong>メール</strong><br>
+              info@futaba-global.co.jp
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-form reveal-right">
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company">会社名</label>
+              <input type="text" id="company" placeholder="株式会社〇〇">
+            </div>
+            <div class="form-group">
+              <label for="name">お名前 <span style="color:var(--gold)">*</span></label>
+              <input type="text" id="name" required placeholder="山田 太郎">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">メールアドレス <span style="color:var(--gold)">*</span></label>
+              <input type="email" id="email" required placeholder="example@company.co.jp">
+            </div>
+            <div class="form-group">
+              <label for="phone">電話番号</label>
+              <input type="tel" id="phone" placeholder="03-XXXX-XXXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="category">お問い合わせ種別</label>
+            <select id="category">
+              <option value="">選択してください</option>
+              <option value="business">事業に関するお問い合わせ</option>
+              <option value="partnership">業務提携のご相談</option>
+              <option value="recruit">採用に関するお問い合わせ</option>
+              <option value="ir">IR・株主様向け</option>
+              <option value="press">報道関係者様</option>
+              <option value="other">その他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">お問い合わせ内容 <span style="color:var(--gold)">*</span></label>
+            <textarea id="message" required placeholder="お問い合わせ内容をご記入ください。"></textarea>
+          </div>
+          <button type="submit" class="form-submit">送信する</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-brand-icon">双</div>
+          <span class="footer-brand-text">Futaba Global</span>
+        </div>
+        <p class="footer-desc">双葉グローバル株式会社は、エネルギー、食品、金属、化学品、インフラ、デジタル領域でグローバルに事業を展開する総合商社です。</p>
+      </div>
+      <div>
+        <div class="footer-col-title">事業領域</div>
+        <ul class="footer-links">
+          <li><a href="#business">エネルギー</a></li>
+          <li><a href="#business">食品・生活産業</a></li>
+          <li><a href="#business">金属資源</a></li>
+          <li><a href="#business">化学品</a></li>
+          <li><a href="#business">インフラ</a></li>
+          <li><a href="#business">デジタル</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">企業情報</div>
+        <ul class="footer-links">
+          <li><a href="#philosophy">企業理念</a></li>
+          <li><a href="#history">沿革</a></li>
+          <li><a href="#global">グローバル展開</a></li>
+          <li><a href="#">IR情報</a></li>
+          <li><a href="#">サステナビリティ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">その他</div>
+        <ul class="footer-links">
+          <li><a href="#recruit">採用情報</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">利用規約</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 FUTABA GLOBAL Corporation. All rights reserved.</span>
+      <a href="../index.html" class="footer-back">&larr; Back to Portfolio</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== Hero Text Split Animation =====
+(function() {
+  const title = document.getElementById('heroTitle');
+  const text = '双葉グローバル';
+  let html = '';
+  for (let i = 0; i < text.length; i++) {
+    const delay = 0.8 + i * 0.1;
+    html += '<span class="char" style="animation-delay:' + delay + 's">' + text[i] + '</span>';
+  }
+  title.innerHTML = html;
+})();
+
+// ===== Hero Particles =====
+(function() {
+  const container = document.getElementById('heroParticles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(p);
+  }
+})();
+
+// ===== Navigation Scroll =====
+(function() {
+  const nav = document.getElementById('nav');
+  const hamburger = document.getElementById('hamburger');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', function() {
+    const scrollY = window.scrollY;
+    if (scrollY > 80) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+    lastScroll = scrollY;
+  });
+
+  hamburger.addEventListener('click', function() {
+    nav.classList.toggle('mobile-open');
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      nav.classList.remove('mobile-open');
+    });
+  });
+})();
+
+// ===== Scroll Reveal =====
+(function() {
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+  function checkReveal() {
+    const windowHeight = window.innerHeight;
+    reveals.forEach(function(el) {
+      const top = el.getBoundingClientRect().top;
+      if (top < windowHeight * 0.85) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkReveal);
+  window.addEventListener('load', checkReveal);
+})();
+
+// ===== Business Cards Staggered Animation =====
+(function() {
+  const cards = document.querySelectorAll('.business-card');
+
+  function checkCards() {
+    const windowHeight = window.innerHeight;
+    cards.forEach(function(card) {
+      const top = card.getBoundingClientRect().top;
+      if (top < windowHeight * 0.85) {
+        const delay = parseInt(card.getAttribute('data-delay')) || 0;
+        setTimeout(function() {
+          card.classList.add('visible');
+        }, delay);
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkCards);
+  window.addEventListener('load', checkCards);
+})();
+
+// ===== Counter Animation =====
+(function() {
+  const counters = document.querySelectorAll('.counter');
+  const observed = new Set();
+
+  function animateCounter(el) {
+    const target = parseFloat(el.getAttribute('data-target'));
+    const format = el.getAttribute('data-format');
+    const isFloat = target % 1 !== 0;
+    const duration = 2000;
+    const startTime = performance.now();
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function update(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeOutCubic(progress);
+      let current = eased * target;
+
+      if (format === 'comma') {
+        el.textContent = Math.round(current).toLocaleString();
+      } else if (isFloat) {
+        el.textContent = current.toFixed(1);
+      } else {
+        el.textContent = Math.round(current);
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  function checkCounters() {
+    counters.forEach(function(counter) {
+      if (observed.has(counter)) return;
+      const top = counter.getBoundingClientRect().top;
+      if (top < window.innerHeight * 0.85) {
+        observed.add(counter);
+        animateCounter(counter);
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkCounters);
+  window.addEventListener('load', checkCounters);
+})();
+
+// ===== Timeline Scroll Animation =====
+(function() {
+  const timeline = document.getElementById('timeline');
+  const line = document.getElementById('timelineLine');
+  const items = document.querySelectorAll('.timeline-item');
+
+  function updateTimeline() {
+    if (!timeline) return;
+    const timelineRect = timeline.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+    const timelineTop = timelineRect.top;
+    const timelineHeight = timelineRect.height;
+
+    // Calculate how much of the timeline is visible
+    const scrollProgress = Math.max(0, Math.min(1,
+      (windowHeight * 0.6 - timelineTop) / timelineHeight
+    ));
+
+    line.style.height = (scrollProgress * 100) + '%';
+
+    items.forEach(function(item) {
+      const itemTop = item.getBoundingClientRect().top;
+      if (itemTop < windowHeight * 0.75) {
+        item.classList.add('visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateTimeline);
+  window.addEventListener('load', updateTimeline);
+})();
+
+// ===== Parallax Effect =====
+(function() {
+  window.addEventListener('scroll', function() {
+    const scrollY = window.scrollY;
+    const hero = document.querySelector('.hero-content');
+    if (hero) {
+      hero.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+      hero.style.opacity = 1 - (scrollY / 800);
+    }
+  });
+})();
+
+// ===== Dot Map Generation =====
+(function() {
+  const dotMap = document.getElementById('dotMap');
+  // Simplified world map dot pattern - continents approximation
+  const continents = [
+    // North America
+    {x: 15, y: 20, w: 18, h: 18, density: 0.25},
+    // South America
+    {x: 22, y: 50, w: 12, h: 25, density: 0.22},
+    // Europe
+    {x: 42, y: 18, w: 12, h: 14, density: 0.35},
+    // Africa
+    {x: 44, y: 38, w: 14, h: 28, density: 0.2},
+    // Asia
+    {x: 58, y: 18, w: 25, h: 25, density: 0.25},
+    // Australia
+    {x: 78, y: 62, w: 12, h: 10, density: 0.2},
+  ];
+
+  const dotContainer = document.createElement('div');
+  dotContainer.style.cssText = 'position:absolute;inset:0;';
+
+  continents.forEach(function(c) {
+    for (let i = 0; i < 80; i++) {
+      if (Math.random() > c.density * 3) continue;
+      const dot = document.createElement('div');
+      const x = c.x + Math.random() * c.w;
+      const y = c.y + Math.random() * c.h;
+      dot.style.cssText =
+        'position:absolute;width:3px;height:3px;border-radius:50%;' +
+        'background:rgba(246,185,59,0.2);' +
+        'left:' + x + '%;top:' + y + '%;';
+      dotContainer.appendChild(dot);
+    }
+  });
+
+  dotMap.insertBefore(dotContainer, dotMap.firstChild);
+})();
+
+// ===== Form Submit =====
+function handleSubmit(e) {
+  e.preventDefault();
+  var btn = e.target.querySelector('.form-submit');
+  btn.textContent = '送信しました';
+  btn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+  setTimeout(function() {
+    btn.textContent = '送信する';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// ===== Smooth Scroll =====
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>

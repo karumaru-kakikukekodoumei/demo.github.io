@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>統合プロジェクト管理ツール | NexTech Solutions</title>
+<meta name="description" content="50万ユーザーが利用するプロジェクト管理SaaS。リアルタイムコラボレーションとAI自動タスク割り当て機能を搭載。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0a0a1a; --bg2: #0f0f2e; --card: #12122a; --card-hover: #1a1a3e;
+  --purple: #6c5ce7; --cyan: #00d2ff; --pink: #e84393;
+  --text: #e8e8f0; --text2: #8888aa; --muted: #555577; --border: #2a2a4a;
+  --font-en: 'Inter', sans-serif; --font-jp: 'Noto Sans JP', 'Inter', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-jp); background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.7; }
+a { text-decoration: none; color: inherit; }
+::selection { background: var(--purple); color: #fff; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 4px; }
+
+.back-link {
+  position: fixed; top: 24px; left: 24px; z-index: 100;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; background: rgba(10,10,26,0.85); border: 1px solid var(--border);
+  border-radius: 40px; font-size: 0.85rem; color: var(--text2); backdrop-filter: blur(12px);
+  transition: all 0.3s;
+}
+.back-link:hover { color: var(--pink); border-color: var(--pink); }
+
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 120px 24px 80px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 40% 40%, rgba(108,92,231,0.15), transparent 60%),
+              radial-gradient(ellipse at 70% 60%, rgba(232,67,147,0.1), transparent 60%);
+}
+.hero-tag {
+  display: inline-block; padding: 6px 16px; border: 1px solid var(--purple); border-radius: 20px;
+  font-size: 0.8rem; color: var(--purple); font-family: var(--font-en); letter-spacing: 0.1em;
+  margin-bottom: 24px; position: relative;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 20px; position: relative;
+  background: linear-gradient(135deg, #6c5ce7, #e84393); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { font-size: 1.1rem; color: var(--text2); max-width: 600px; position: relative; }
+
+.section { padding: 100px 24px; max-width: 900px; margin: 0 auto; }
+.section-label {
+  font-family: var(--font-en); font-size: 0.75rem; letter-spacing: 0.15em; color: var(--purple);
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.section h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 40px; }
+
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 48px; }
+.overview-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px;
+  transition: border-color 0.3s;
+}
+.overview-card:hover { border-color: var(--purple); }
+.overview-card .num { font-family: var(--font-en); font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #6c5ce7, #e84393); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.overview-card .label { font-size: 0.85rem; color: var(--text2); margin-top: 4px; }
+
+.challenge-grid { display: grid; gap: 32px; }
+.challenge-item { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+.challenge-icon {
+  width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 700; flex-shrink: 0;
+}
+.challenge-icon.problem { background: rgba(232,67,147,0.15); color: var(--pink); }
+.challenge-icon.solution { background: rgba(108,92,231,0.15); color: var(--purple); }
+.challenge-icon.result { background: rgba(0,210,255,0.15); color: var(--cyan); }
+.challenge-item h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.challenge-item p { color: var(--text2); font-size: 0.95rem; }
+
+.code-block {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px; margin: 40px 0; font-family: 'Inter', monospace; font-size: 0.85rem;
+  color: var(--cyan); overflow-x: auto; position: relative;
+}
+.code-block::before {
+  content: '// task-engine.ts'; display: block; color: var(--muted); margin-bottom: 16px; font-size: 0.75rem;
+}
+.code-block .kw { color: var(--purple); }
+.code-block .str { color: #a6e22e; }
+.code-block .cmt { color: var(--muted); }
+.code-block .type { color: var(--pink); }
+
+.tech-stack { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.tech-tag {
+  padding: 10px 24px; background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  font-family: var(--font-en); font-size: 0.9rem; font-weight: 500; transition: all 0.3s;
+}
+.tech-tag:hover { border-color: var(--pink); box-shadow: 0 0 16px rgba(232,67,147,0.2); }
+
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.feature-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.feature-card:hover { border-color: var(--purple); transform: translateY(-4px); }
+.feature-card h3 { font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.feature-card h3 span { font-size: 1.2rem; }
+.feature-card p { color: var(--text2); font-size: 0.85rem; }
+
+.cta {
+  text-align: center; padding: 80px 24px; margin: 40px auto; max-width: 700px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+}
+.cta h2 { font-size: 1.6rem; margin-bottom: 16px; }
+.cta p { color: var(--text2); margin-bottom: 32px; }
+.cta-btn {
+  display: inline-block; padding: 14px 40px; border-radius: 8px; font-weight: 600;
+  background: linear-gradient(135deg, #6c5ce7, #e84393); color: #fff; transition: transform 0.3s, box-shadow 0.3s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(108,92,231,0.4); }
+
+footer { text-align: center; padding: 40px 24px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 600px) {
+  .hero { padding: 100px 16px 60px; }
+  .section { padding: 60px 16px; }
+  .challenge-item { grid-template-columns: 1fr; }
+  .challenge-icon { width: 40px; height: 40px; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a href="../index.html#works" class="back-link">← プロジェクト一覧に戻る</a>
+
+<section class="hero">
+  <span class="hero-tag">ENTERPRISE SAAS</span>
+  <h1>統合プロジェクト管理ツール</h1>
+  <p>50万ユーザーが利用するPM/タスク管理SaaS。リアルタイムコラボレーションとAI自動タスク割り当てで、チームの生産性を最大化。</p>
+</section>
+
+<section class="section fade-in">
+  <div class="section-label">Project Overview</div>
+  <h2>プロジェクト概要</h2>
+  <div class="overview-grid">
+    <div class="overview-card"><div class="num">500K+</div><div class="label">アクティブユーザー</div></div>
+    <div class="overview-card"><div class="num">35%</div><div class="label">生産性向上</div></div>
+    <div class="overview-card"><div class="num">2,000+</div><div class="label">導入企業数</div></div>
+    <div class="overview-card"><div class="num">24ヶ月</div><div class="label">開発期間</div></div>
+  </div>
+  <p style="color:var(--text2)">エンタープライズ向けのオールインワンプロジェクト管理ツール。タスク管理・ガントチャート・カンバンボード・リソース管理を統合し、AIがチームの最適なタスク配分を自動提案します。</p>
+</section>
+
+<section class="section fade-in">
+  <div class="section-label">Key Features</div>
+  <h2>主要機能</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3><span>&#9672;</span> リアルタイムコラボ</h3>
+      <p>WebSocketベースの同時編集。ドキュメント・タスクボード・コメントをリアルタイムで共有。</p>
+    </div>
+    <div class="feature-card">
+      <h3><span>&#9881;</span> AI自動割り当て</h3>
+      <p>メンバーのスキル・稼働状況・過去実績をAIが分析し、最適なタスクアサインを提案。</p>
+    </div>
+    <div class="feature-card">
+      <h3><span>&#9670;</span> カスタムワークフロー</h3>
+      <p>業界・チーム特性に合わせたワークフローを柔軟に構築。テンプレートも100種以上。</p>
+    </div>
+    <div class="feature-card">
+      <h3><span>&#9673;</span> 高度な分析</h3>
+      <p>バーンダウンチャート・ベロシティ計測・ボトルネック検出をダッシュボードで可視化。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="section-label">Challenge → Solution → Result</div>
+  <h2>課題と解決</h2>
+  <div class="challenge-grid">
+    <div class="challenge-item">
+      <div class="challenge-icon problem">!</div>
+      <div><h3>課題：ツール分散と情報のサイロ化</h3><p>タスク管理・ドキュメント・チャット・ファイル共有がバラバラのツールに散在。情報の検索や共有に時間がかかり、プロジェクト遅延の原因に。</p></div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-icon solution">→</div>
+      <div><h3>ソリューション：統合プラットフォーム+AIアシスタント</h3><p>React+TypeScriptで構築した統合UIにGraphQL APIで全機能を接続。CRDTベースのリアルタイム同期エンジンと、GPTベースのAIアシスタントがタスクの優先度判定と自動割り当てを実行。</p></div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-icon result">✓</div>
+      <div><h3>成果：生産性35%向上、ツールコスト60%削減</h3><p>導入企業の平均で生産性35%向上、プロジェクト納期遵守率が28%改善。複数ツールの統合によりライセンスコストも60%削減されました。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="code-block">
+    <span class="kw">interface</span> <span class="type">TaskAssignment</span> {<br>
+    &nbsp;&nbsp;taskId: <span class="type">string</span>;<br>
+    &nbsp;&nbsp;assignee: <span class="type">TeamMember</span>;<br>
+    &nbsp;&nbsp;confidence: <span class="type">number</span>;<br>
+    }<br><br>
+    <span class="kw">const</span> autoAssign = <span class="kw">async</span> (<br>
+    &nbsp;&nbsp;tasks: <span class="type">Task[]</span>, team: <span class="type">TeamMember[]</span><br>
+    ): <span class="type">Promise&lt;TaskAssignment[]&gt;</span> => {<br>
+    &nbsp;&nbsp;<span class="cmt">// AI analyzes skills, workload, and history</span><br>
+    &nbsp;&nbsp;<span class="kw">return</span> aiEngine.optimize(tasks, team);<br>
+    };
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="section-label">Technology</div>
+  <h2>技術スタック</h2>
+  <div class="tech-stack">
+    <span class="tech-tag">React</span>
+    <span class="tech-tag">TypeScript</span>
+    <span class="tech-tag">GraphQL</span>
+    <span class="tech-tag">PostgreSQL</span>
+    <span class="tech-tag">Redis</span>
+    <span class="tech-tag">WebSocket</span>
+    <span class="tech-tag">Docker</span>
+    <span class="tech-tag">AWS</span>
+  </div>
+</section>
+
+<div class="cta fade-in">
+  <h2>プロジェクト管理の効率化に興味がありますか？</h2>
+  <p>大規模SaaS開発の知見を活かし、御社に最適なソリューションをご提案します。</p>
+  <a href="../index.html#contact" class="cta-btn">お問い合わせ</a>
+</div>
+
+<footer>&copy; 2026 NexTech Solutions. All rights reserved.</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

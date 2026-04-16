@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE渋谷タワー | 翠住コンサルティング</title>
+  <meta name="description" content="東京都渋谷区神宮前の大規模複合施設開発案件。2,400m²、ポテンシャルあふれる渋谷の次世代ランドマーク。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', 'Noto Sans JP', sans-serif; color: #1a1a1a; background: #fff; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    :root { --primary: #0d9488; --primary-dark: #065f56; --white: #ffffff; --text-muted: #6b7280; --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+    .back-link { position: fixed; top: 24px; left: 24px; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 10px 20px; border-radius: 40px; font-size: 0.85rem; font-weight: 500; color: var(--primary-dark); box-shadow: 0 2px 20px rgba(0,0,0,0.1); transition: var(--transition); }
+    .back-link:hover { transform: translateY(-2px); box-shadow: 0 4px 24px rgba(0,0,0,0.15); }
+
+    .hero { height: 100vh; min-height: 600px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); position: relative; background: linear-gradient(135deg, #065f56 0%, #0a7566 100%); overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.08) 0%, transparent 60%), radial-gradient(circle at 70% 80%, rgba(255,255,255,0.05) 0%, transparent 50%); }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; padding: 0 24px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px; }
+    .hero-tags span { background: rgba(255,255,255,0.15); backdrop-filter: blur(6px); padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; border: 1px solid rgba(255,255,255,0.2); }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero p { font-size: 1.1rem; opacity: 0.9; font-weight: 300; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+    section:nth-child(even) { background: #f8fffe; }
+    .section-title { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 40px; padding-bottom: 12px; border-bottom: 2px solid var(--primary); display: inline-block; }
+
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table tr { border-bottom: 1px solid #e5e7eb; }
+    .info-table th { text-align: left; padding: 14px 16px; font-weight: 600; color: var(--primary-dark); width: 160px; font-size: 0.9rem; background: #f0fdfa; }
+    .info-table td { padding: 14px 16px; font-size: 0.95rem; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .feature-card { background: var(--white); border-radius: 12px; padding: 28px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; transition: var(--transition); }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(13,148,136,0.12); }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 10px; }
+    .feature-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    .env-list { display: flex; flex-direction: column; gap: 16px; }
+    .env-item { display: flex; align-items: baseline; gap: 12px; padding: 16px; background: var(--white); border-radius: 8px; border-left: 3px solid var(--primary); }
+    .env-item strong { color: var(--primary-dark); min-width: 120px; font-size: 0.9rem; }
+    .env-item span { font-size: 0.9rem; color: var(--text-muted); }
+
+    .cta-section { background: linear-gradient(135deg, #065f56, #0a7566); color: var(--white); text-align: center; padding: 80px 0; }
+    .cta-section h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; }
+    .cta-section p { opacity: 0.9; margin-bottom: 32px; font-size: 1rem; }
+    .cta-btn { display: inline-block; background: var(--white); color: var(--primary-dark); padding: 16px 48px; border-radius: 40px; font-weight: 600; font-size: 1rem; transition: var(--transition); }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+    footer { text-align: center; padding: 32px; font-size: 0.8rem; color: var(--text-muted); }
+
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      .info-table th { width: 110px; padding: 10px; font-size: 0.8rem; }
+      .info-table td { padding: 10px; font-size: 0.85rem; }
+      .hero h1 { font-size: 1.8rem; }
+      section { padding: 60px 0; }
+      .back-link { top: 12px; left: 12px; padding: 8px 14px; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../index.html#properties" class="back-link">← 物件一覧に戻る</a>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tags">
+        <span>開発案件</span><span>東京都渋谷区神宮前</span><span>複合施設</span><span>2,400m²</span><span>8.5億円</span>
+      </div>
+      <h1>VERDE渋谷タワー</h1>
+      <p>渋谷の中心に誕生する次世代複合施設 ── 商業・オフィス・レジデンスの融合</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container fade-up">
+      <h2 class="section-title">基本情報</h2>
+      <table class="info-table">
+        <tr><th>物件名</th><td>VERDE渋谷タワー</td></tr>
+        <tr><th>所在地</th><td>東京都渋谷区神宮前6丁目</td></tr>
+        <tr><th>交通</th><td>JR山手線「渋谷」駅 徒歩7分 / 東京メトロ千代田線「明治神宮前」駅 徒歩4分</td></tr>
+        <tr><th>用途</th><td>複合施設（商業・オフィス・住居）</td></tr>
+        <tr><th>敷地面積</th><td>2,400m²</td></tr>
+        <tr><th>価格</th><td>8億5,000万円</td></tr>
+        <tr><th>開発スケジュール</th><td>2025年着工予定 / 2027年竣工予定</td></tr>
+        <tr><th>構造</th><td>SRC造 地上28階・地下2階（計画）</td></tr>
+        <tr><th>容積率</th><td>800%（特定街区指定）</td></tr>
+        <tr><th>想定年間収益</th><td>6,800万円（竣工後安定期）</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="container fade-up">
+      <h2 class="section-title">物件の特徴</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>渋谷再開発エリアの中核</h3>
+          <p>渋谷駅周辺再開発の波及効果を最大限に享受できる立地。神宮前交差点に面し、年間歩行者通行量2,000万人超のプライムロケーションです。</p>
+        </div>
+        <div class="feature-card">
+          <h3>複合用途による収益最大化</h3>
+          <p>低層階に商業テナント、中層階にフレキシブルオフィス、高層階にプレミアムレジデンスを配置。用途の多様化により空室リスクを分散し、安定した収益構造を構築します。</p>
+        </div>
+        <div class="feature-card">
+          <h3>環境配慮型設計</h3>
+          <p>CASBEE Sランク取得を目指す環境配慮型設計。屋上緑化、太陽光パネル、雨水再利用システムを導入し、ZEB Ready基準を達成予定。「VERDE（緑）」の名に恥じないサステナブル建築です。</p>
+        </div>
+        <div class="feature-card">
+          <h3>特定街区の優位性</h3>
+          <p>渋谷区の特定街区指定により容積率800%を実現。通常の用途地域では不可能な高容積の開発が可能で、投資効率を大幅に高めています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container fade-up">
+      <h2 class="section-title">周辺環境</h2>
+      <div class="env-list">
+        <div class="env-item"><strong>商業集積</strong><span>表参道ヒルズ 徒歩5分 / 渋谷ヒカリエ 徒歩8分 / 渋谷パルコ 徒歩6分</span></div>
+        <div class="env-item"><strong>オフィス需要</strong><span>IT企業・スタートアップの集積地。渋谷ストリーム・スクランブルスクエアに大手テナント多数</span></div>
+        <div class="env-item"><strong>交通結節点</strong><span>JR・東京メトロ・東急・京王の5路線が利用可能。首都高渋谷IC至近</span></div>
+        <div class="env-item"><strong>文化・観光</strong><span>明治神宮 徒歩10分 / 代々木公園 徒歩8分 / キャットストリート隣接</span></div>
+        <div class="env-item"><strong>将来性</strong><span>渋谷駅桜丘口再開発（2024年完了）による街全体の価値向上が継続中</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>開発パートナーシップのご相談</h2>
+      <p>事業計画書・収支シミュレーションのご提供、共同開発のご提案も承ります。</p>
+      <a href="../index.html#contact" class="cta-btn">お問い合わせはこちら</a>
+    </div>
+  </section>
+
+  <footer><p>&copy; 2024 翠住コンサルティング SUISUMI Consulting. All rights reserved.</p></footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

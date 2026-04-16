@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>レジデンス目黒 | 翠住コンサルティング</title>
+  <meta name="description" content="東京都目黒区中目黒の一棟収益マンション。12戸・480m²、安定収益を生む中目黒のプレミアム収益物件。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', 'Noto Sans JP', sans-serif; color: #1a1a1a; background: #fff; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    :root { --primary: #0d9488; --primary-dark: #065f56; --white: #ffffff; --text-muted: #6b7280; --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+    .back-link { position: fixed; top: 24px; left: 24px; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 10px 20px; border-radius: 40px; font-size: 0.85rem; font-weight: 500; color: var(--primary-dark); box-shadow: 0 2px 20px rgba(0,0,0,0.1); transition: var(--transition); }
+    .back-link:hover { transform: translateY(-2px); box-shadow: 0 4px 24px rgba(0,0,0,0.15); }
+
+    .hero { height: 100vh; min-height: 600px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); position: relative; background: linear-gradient(135deg, #065f56 0%, #047857 100%); overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.08) 0%, transparent 60%), radial-gradient(circle at 70% 80%, rgba(255,255,255,0.05) 0%, transparent 50%); }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; padding: 0 24px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px; }
+    .hero-tags span { background: rgba(255,255,255,0.15); backdrop-filter: blur(6px); padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; border: 1px solid rgba(255,255,255,0.2); }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero p { font-size: 1.1rem; opacity: 0.9; font-weight: 300; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+    section:nth-child(even) { background: #f8fffe; }
+    .section-title { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 40px; padding-bottom: 12px; border-bottom: 2px solid var(--primary); display: inline-block; }
+
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table tr { border-bottom: 1px solid #e5e7eb; }
+    .info-table th { text-align: left; padding: 14px 16px; font-weight: 600; color: var(--primary-dark); width: 160px; font-size: 0.9rem; background: #f0fdfa; }
+    .info-table td { padding: 14px 16px; font-size: 0.95rem; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .feature-card { background: var(--white); border-radius: 12px; padding: 28px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; transition: var(--transition); }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(13,148,136,0.12); }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 10px; }
+    .feature-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    .env-list { display: flex; flex-direction: column; gap: 16px; }
+    .env-item { display: flex; align-items: baseline; gap: 12px; padding: 16px; background: var(--white); border-radius: 8px; border-left: 3px solid var(--primary); }
+    .env-item strong { color: var(--primary-dark); min-width: 120px; font-size: 0.9rem; }
+    .env-item span { font-size: 0.9rem; color: var(--text-muted); }
+
+    .cta-section { background: linear-gradient(135deg, #065f56, #047857); color: var(--white); text-align: center; padding: 80px 0; }
+    .cta-section h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; }
+    .cta-section p { opacity: 0.9; margin-bottom: 32px; font-size: 1rem; }
+    .cta-btn { display: inline-block; background: var(--white); color: var(--primary-dark); padding: 16px 48px; border-radius: 40px; font-weight: 600; font-size: 1rem; transition: var(--transition); }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+    footer { text-align: center; padding: 32px; font-size: 0.8rem; color: var(--text-muted); }
+
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      .info-table th { width: 110px; padding: 10px; font-size: 0.8rem; }
+      .info-table td { padding: 10px; font-size: 0.85rem; }
+      .hero h1 { font-size: 1.8rem; }
+      section { padding: 60px 0; }
+      .back-link { top: 12px; left: 12px; padding: 8px 14px; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../index.html#properties" class="back-link">← 物件一覧に戻る</a>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tags">
+        <span>一棟収益</span><span>東京都目黒区中目黒</span><span>12戸</span><span>480m²</span><span>3.8億円</span>
+      </div>
+      <h1>レジデンス目黒</h1>
+      <p>中目黒の洗練されたエリアに佇む、全12戸のプレミアム収益マンション</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container fade-up">
+      <h2 class="section-title">基本情報</h2>
+      <table class="info-table">
+        <tr><th>物件名</th><td>レジデンス目黒</td></tr>
+        <tr><th>所在地</th><td>東京都目黒区中目黒2丁目</td></tr>
+        <tr><th>交通</th><td>東急東横線・日比谷線「中目黒」駅 徒歩6分</td></tr>
+        <tr><th>総戸数</th><td>12戸（1LDK×6戸、2LDK×4戸、3LDK×2戸）</td></tr>
+        <tr><th>延床面積</th><td>480m²</td></tr>
+        <tr><th>価格</th><td>3億8,000万円</td></tr>
+        <tr><th>築年月</th><td>2018年9月</td></tr>
+        <tr><th>構造</th><td>RC造 地上5階建</td></tr>
+        <tr><th>現況稼働率</th><td>100%（満室稼働中）</td></tr>
+        <tr><th>表面利回り</th><td>5.1%</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="container fade-up">
+      <h2 class="section-title">物件の特徴</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>満室稼働の安定収益</h3>
+          <p>竣工以来、平均稼働率98.5%を維持。中目黒エリアの強い賃貸需要に支えられ、現在も全12戸が満室稼働中。月額賃料収入は約161万円、年間約1,936万円の安定収益を実現しています。</p>
+        </div>
+        <div class="feature-card">
+          <h3>多様な間取りミックス</h3>
+          <p>1LDK・2LDK・3LDKの3タイプを配置することで、単身者からDINKS、ファミリーまで幅広い入居者層を取り込み。空室リスクの分散と賃料の最適化を図った設計です。</p>
+        </div>
+        <div class="feature-card">
+          <h3>中目黒の圧倒的人気</h3>
+          <p>住みたい街ランキング常連の中目黒。目黒川沿いの桜並木、おしゃれなカフェやレストラン、NAKAMEGURO KOUKASHITA など、ライフスタイルの魅力が入居需要を下支えしています。</p>
+        </div>
+        <div class="feature-card">
+          <h3>築浅・高品質管理</h3>
+          <p>築6年のRC造で、大規模修繕はまだ先。オートロック、宅配ボックス、防犯カメラ完備。管理は大手管理会社に委託しており、オーナー様の手間を最小限に抑えた運用体制です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container fade-up">
+      <h2 class="section-title">周辺環境</h2>
+      <div class="env-list">
+        <div class="env-item"><strong>商業施設</strong><span>中目黒高架下 徒歩5分 / 中目黒GTタワー 徒歩4分 / 恵比寿ガーデンプレイス 徒歩15分</span></div>
+        <div class="env-item"><strong>自然環境</strong><span>目黒川（桜並木）徒歩2分 / 菅刈公園 徒歩7分 / 駒場公園 徒歩12分</span></div>
+        <div class="env-item"><strong>教育</strong><span>目黒区立中目黒小学校 徒歩5分 / 東京大学駒場キャンパス 徒歩15分</span></div>
+        <div class="env-item"><strong>医療</strong><span>中目黒アトラスタワー内科 徒歩4分 / 東京共済病院 車10分</span></div>
+        <div class="env-item"><strong>交通利便性</strong><span>東横線で渋谷まで3分、横浜まで25分。日比谷線で銀座・六本木へ直通</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>収益物件のご相談</h2>
+      <p>レントロール・修繕履歴・管理状況など、詳細資料をご用意しております。</p>
+      <a href="../index.html#contact" class="cta-btn">お問い合わせはこちら</a>
+    </div>
+  </section>
+
+  <footer><p>&copy; 2024 翠住コンサルティング SUISUMI Consulting. All rights reserved.</p></footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

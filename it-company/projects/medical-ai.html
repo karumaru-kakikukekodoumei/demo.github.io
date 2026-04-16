@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>医療画像AI診断システム | NexTech Solutions</title>
+<meta name="description" content="ディープラーニングによる医療画像解析システム。診断精度92%から98.5%へ向上を実現。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0a0a1a; --bg2: #0f0f2e; --card: #12122a; --card-hover: #1a1a3e;
+  --purple: #6c5ce7; --cyan: #00d2ff; --pink: #e84393;
+  --text: #e8e8f0; --text2: #8888aa; --muted: #555577; --border: #2a2a4a;
+  --font-en: 'Inter', sans-serif; --font-jp: 'Noto Sans JP', 'Inter', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-jp); background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.7; }
+a { text-decoration: none; color: inherit; }
+::selection { background: var(--cyan); color: #fff; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 4px; }
+
+.back-link {
+  position: fixed; top: 24px; left: 24px; z-index: 100;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; background: rgba(10,10,26,0.85); border: 1px solid var(--border);
+  border-radius: 40px; font-size: 0.85rem; color: var(--text2); backdrop-filter: blur(12px);
+  transition: all 0.3s;
+}
+.back-link:hover { color: var(--cyan); border-color: var(--cyan); }
+
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 120px 24px 80px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, rgba(0,210,255,0.15), transparent 60%),
+              radial-gradient(ellipse at 30% 60%, rgba(108,92,231,0.1), transparent 60%);
+}
+.hero-tag {
+  display: inline-block; padding: 6px 16px; border: 1px solid var(--cyan); border-radius: 20px;
+  font-size: 0.8rem; color: var(--cyan); font-family: var(--font-en); letter-spacing: 0.1em;
+  margin-bottom: 24px; position: relative;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 20px; position: relative;
+  background: linear-gradient(135deg, #00d2ff, #6c5ce7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { font-size: 1.1rem; color: var(--text2); max-width: 600px; position: relative; }
+
+.section { padding: 100px 24px; max-width: 900px; margin: 0 auto; }
+.section-label {
+  font-family: var(--font-en); font-size: 0.75rem; letter-spacing: 0.15em; color: var(--cyan);
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.section h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 40px; }
+
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 48px; }
+.overview-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px;
+  transition: border-color 0.3s;
+}
+.overview-card:hover { border-color: var(--cyan); }
+.overview-card .num { font-family: var(--font-en); font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #00d2ff, #6c5ce7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.overview-card .label { font-size: 0.85rem; color: var(--text2); margin-top: 4px; }
+
+.challenge-grid { display: grid; gap: 32px; }
+.challenge-item { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+.challenge-icon {
+  width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 700; flex-shrink: 0;
+}
+.challenge-icon.problem { background: rgba(232,67,147,0.15); color: var(--pink); }
+.challenge-icon.solution { background: rgba(0,210,255,0.15); color: var(--cyan); }
+.challenge-icon.result { background: rgba(108,92,231,0.15); color: var(--purple); }
+.challenge-item h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.challenge-item p { color: var(--text2); font-size: 0.95rem; }
+
+.code-block {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px; margin: 40px 0; font-family: 'Inter', monospace; font-size: 0.85rem;
+  color: var(--cyan); overflow-x: auto; position: relative;
+}
+.code-block::before {
+  content: '// model_pipeline.py'; display: block; color: var(--muted); margin-bottom: 16px; font-size: 0.75rem;
+}
+.code-block .kw { color: var(--purple); }
+.code-block .str { color: #a6e22e; }
+.code-block .cmt { color: var(--muted); }
+.code-block .fn { color: #e6db74; }
+
+.tech-stack { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.tech-tag {
+  padding: 10px 24px; background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  font-family: var(--font-en); font-size: 0.9rem; font-weight: 500; transition: all 0.3s;
+}
+.tech-tag:hover { border-color: var(--cyan); box-shadow: 0 0 16px rgba(0,210,255,0.2); }
+
+.accuracy-bar {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 20px;
+}
+.accuracy-bar .bar-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
+.accuracy-bar .bar-track { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.accuracy-bar .bar-fill { height: 100%; border-radius: 4px; transition: width 1.2s ease; width: 0; }
+.accuracy-bar .bar-fill.before { background: var(--pink); }
+.accuracy-bar .bar-fill.after { background: linear-gradient(90deg, #00d2ff, #6c5ce7); }
+
+.cta {
+  text-align: center; padding: 80px 24px; margin: 40px auto; max-width: 700px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+}
+.cta h2 { font-size: 1.6rem; margin-bottom: 16px; }
+.cta p { color: var(--text2); margin-bottom: 32px; }
+.cta-btn {
+  display: inline-block; padding: 14px 40px; border-radius: 8px; font-weight: 600;
+  background: linear-gradient(135deg, #00d2ff, #6c5ce7); color: #fff; transition: transform 0.3s, box-shadow 0.3s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,210,255,0.4); }
+
+footer { text-align: center; padding: 40px 24px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 600px) {
+  .hero { padding: 100px 16px 60px; }
+  .section { padding: 60px 16px; }
+  .challenge-item { grid-template-columns: 1fr; }
+  .challenge-icon { width: 40px; height: 40px; }
+}
+</style>
+</head>
+<body>
+<a href="../index.html#works" class="back-link">← プロジェクト一覧に戻る</a>
+
+<section class="hero">
+  <span class="hero-tag">HEALTHCARE AI</span>
+  <h1>医療画像AI診断システム</h1>
+  <p>ディープラーニングによる医療画像解析で、診断精度を92%から98.5%へ向上。医師の診断を支援し、早期発見率を大幅に改善。</p>
+</section>
+
+<section class="section fade-in">
+  <div class="section-label">Project Overview</div>
+  <h2>プロジェクト概要</h2>
+  <div class="overview-grid">
+    <div class="overview-card"><div class="num">98.5%</div><div class="label">診断精度</div></div>
+    <div class="overview-card"><div class="num">6.5%</div><div class="label">精度向上幅</div></div>
+    <div class="overview-card"><div class="num">50万枚</div><div class="label">学習用画像データ</div></div>
+    <div class="overview-card"><div class="num">12ヶ月</div><div class="label">開発期間</div></div>
+  </div>
+  <p style="color:var(--text2)">大学病院との共同研究から生まれた医療画像AI診断システム。CT/MRI画像から微細な病変を検出し、医師の診断ワークフローに統合。見落としリスクを大幅に削減します。</p>
+</section>
+
+<section class="section fade-in">
+  <div class="section-label">Accuracy Improvement</div>
+  <h2>診断精度の向上</h2>
+  <div class="accuracy-bar">
+    <div class="bar-label"><span>導入前</span><span style="color:var(--pink)">92.0%</span></div>
+    <div class="bar-track"><div class="bar-fill before" data-width="92"></div></div>
+  </div>
+  <div class="accuracy-bar">
+    <div class="bar-label"><span>導入後</span><span style="color:var(--cyan)">98.5%</span></div>
+    <div class="bar-track"><div class="bar-fill after" data-width="98.5"></div></div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="section-label">Challenge → Solution → Result</div>
+  <h2>課題と解決</h2>
+  <div class="challenge-grid">
+    <div class="challenge-item">
+      <div class="challenge-icon problem">!</div>
+      <div><h3>課題：読影医の負担と見落としリスク</h3><p>1日数百枚の画像を読影する医師の負担は限界に達し、微細な病変の見落としが課題に。特に早期がんの検出精度向上が急務でした。</p></div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-icon solution">→</div>
+      <div><h3>ソリューション：マルチモーダルAI解析</h3><p>50万枚の匿名化医療画像でトレーニングしたCNNモデルをPyTorchで構築。DICOM規格に準拠し、既存PACSシステムとシームレスに連携。病変候補のヒートマップ表示で医師の判断を支援します。</p></div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-icon result">✓</div>
+      <div><h3>成果：診断精度98.5%、読影時間40%短縮</h3><p>早期病変の検出率が大幅に向上し、偽陰性率を60%削減。医師1人あたりの読影時間も40%短縮され、より多くの患者へ高品質な診断を提供可能に。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="code-block">
+    <span class="kw">class</span> <span class="fn">MedicalImageAnalyzer</span>:<br>
+    &nbsp;&nbsp;<span class="kw">def</span> <span class="fn">__init__</span>(self, model_path: str):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;self.model = torch.load(model_path)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;self.transform = DICOMTransform(target_size=<span class="str">512</span>)<br><br>
+    &nbsp;&nbsp;<span class="kw">def</span> <span class="fn">analyze</span>(self, dicom_image) -> DiagnosisResult:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt"># Preprocess → Inference → Heatmap generation</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;tensor = self.transform(dicom_image)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> self.model.predict(tensor)
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="section-label">Technology</div>
+  <h2>技術スタック</h2>
+  <div class="tech-stack">
+    <span class="tech-tag">Python</span>
+    <span class="tech-tag">PyTorch</span>
+    <span class="tech-tag">DICOM</span>
+    <span class="tech-tag">AWS SageMaker</span>
+    <span class="tech-tag">FastAPI</span>
+    <span class="tech-tag">Docker</span>
+    <span class="tech-tag">OpenCV</span>
+    <span class="tech-tag">NumPy</span>
+  </div>
+</section>
+
+<div class="cta fade-in">
+  <h2>医療AIの導入をご検討ですか？</h2>
+  <p>ヘルスケア領域のAIソリューションについて、お気軽にご相談ください。</p>
+  <a href="../index.html#contact" class="cta-btn">お問い合わせ</a>
+</div>
+
+<footer>&copy; 2026 NexTech Solutions. All rights reserved.</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

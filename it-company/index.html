@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexTech Solutions | ネクステック・ソリューションズ</title>
+<meta name="description" content="NexTech Solutions - テクノロジーで未来を創造する。Web開発・AI・クラウドソリューションを提供するIT企業。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #0f0f2e;
+  --bg-card: #12122a;
+  --bg-card-hover: #1a1a3e;
+  --accent-purple: #6c5ce7;
+  --accent-cyan: #00d2ff;
+  --accent-pink: #e84393;
+  --text-primary: #e8e8f0;
+  --text-secondary: #8888aa;
+  --text-muted: #555577;
+  --border-color: #2a2a4a;
+  --glow-purple: 0 0 20px rgba(108, 92, 231, 0.4);
+  --glow-cyan: 0 0 20px rgba(0, 210, 255, 0.4);
+  --font-en: 'Inter', sans-serif;
+  --font-jp: 'Noto Sans JP', 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-jp);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul { list-style: none; }
+
+img { max-width: 100%; display: block; }
+
+::selection {
+  background: var(--accent-purple);
+  color: #fff;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-purple);
+  border-radius: 4px;
+}
+
+/* ============================================
+   MATRIX / PARTICLE BACKGROUND
+   ============================================ */
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.matrix-column {
+  position: absolute;
+  top: -100%;
+  font-family: var(--font-en);
+  font-size: 14px;
+  color: rgba(0, 210, 255, 0.08);
+  writing-mode: vertical-rl;
+  animation: matrixFall linear infinite;
+  user-select: none;
+}
+
+@keyframes matrixFall {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(calc(100vh + 100%)); }
+}
+
+/* Grid overlay */
+.grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(108, 92, 231, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108, 92, 231, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar.scrolled {
+  background: rgba(10, 10, 26, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(108, 92, 231, 0.2);
+  padding: 0.7rem 2rem;
+}
+
+.nav-logo {
+  font-family: var(--font-en);
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.nav-logo span {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+  transition: width 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.nav-toggle span {
+  width: 25px;
+  height: 2px;
+  background: var(--text-primary);
+  transition: all 0.3s;
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem 4rem;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  border: 1px solid var(--accent-purple);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-family: var(--font-en);
+  color: var(--accent-purple);
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(108, 92, 231, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(108, 92, 231, 0.4); }
+}
+
+/* Glitch effect */
+.glitch {
+  font-family: var(--font-en);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  line-height: 1.1;
+  position: relative;
+  color: #ffffff;
+  letter-spacing: -2px;
+  text-shadow: 0 0 20px rgba(108, 92, 231, 0.5), 0 0 40px rgba(0, 210, 255, 0.3);
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  color: var(--accent-cyan);
+  animation: glitch-1 3s infinite linear;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+}
+
+.glitch::after {
+  color: var(--accent-pink);
+  animation: glitch-2 3s infinite linear;
+  clip-path: polygon(0 66%, 100% 66%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-1 {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-3px, 3px); }
+  40% { transform: translate(3px, -3px); }
+  60% { transform: translate(-2px, 1px); }
+  80% { transform: translate(2px, -1px); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(3px, -3px); }
+  40% { transform: translate(-3px, 3px); }
+  60% { transform: translate(2px, -1px); }
+  80% { transform: translate(-2px, 1px); }
+}
+
+.hero-typing {
+  font-family: var(--font-en);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 300;
+  color: var(--accent-cyan);
+  margin-top: 1rem;
+  min-height: 2.5rem;
+}
+
+.hero-typing .cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.2em;
+  background: var(--accent-cyan);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-top: 1.5rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+/* Code decoration */
+.code-decoration {
+  position: absolute;
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  opacity: 0.4;
+  pointer-events: none;
+  white-space: pre;
+  line-height: 1.6;
+}
+
+.code-decoration.left {
+  left: 5%;
+  top: 20%;
+}
+
+.code-decoration.right {
+  right: 5%;
+  bottom: 20%;
+  text-align: right;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-purple), #8b5cf6);
+  color: #fff;
+  box-shadow: var(--glow-purple);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: rotate(45deg) translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.btn-primary:hover::before {
+  transform: rotate(45deg) translateX(100%);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(108, 92, 231, 0.6);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan);
+}
+
+.btn-outline:hover {
+  background: rgba(0, 210, 255, 0.1);
+  box-shadow: var(--glow-cyan);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   SECTION BASE
+   ============================================ */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--font-en);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-purple);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.section-title .gradient {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-desc {
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin-bottom: 3rem;
+  font-size: 1rem;
+}
+
+.section-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+  margin-bottom: 2rem;
+  border-radius: 2px;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================
+   SERVICES
+   ============================================ */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.service-card:hover {
+  border-color: var(--accent-purple);
+  background: var(--bg-card-hover);
+  transform: translateY(-5px);
+  box-shadow:
+    0 0 30px rgba(108, 92, 231, 0.15),
+    0 0 60px rgba(108, 92, 231, 0.05),
+    inset 0 0 30px rgba(108, 92, 231, 0.03);
+}
+
+.service-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+.service-icon.purple {
+  background: rgba(108, 92, 231, 0.15);
+  color: var(--accent-purple);
+}
+
+.service-icon.cyan {
+  background: rgba(0, 210, 255, 0.15);
+  color: var(--accent-cyan);
+}
+
+.service-icon.pink {
+  background: rgba(232, 67, 147, 0.15);
+  color: var(--accent-pink);
+}
+
+.service-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.service-tag {
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  background: rgba(108, 92, 231, 0.1);
+  color: var(--accent-purple);
+  border: 1px solid rgba(108, 92, 231, 0.2);
+}
+
+/* ============================================
+   TECH STACK
+   ============================================ */
+.tech-section {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 6rem 0;
+}
+
+.tech-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.5rem 1rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: all 0.4s;
+  cursor: default;
+  animation: techFloat 6s ease-in-out infinite;
+}
+
+.tech-item:nth-child(odd) {
+  animation-delay: -3s;
+}
+
+.tech-item:nth-child(3n) {
+  animation-delay: -1.5s;
+}
+
+@keyframes techFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.tech-item:hover {
+  border-color: var(--accent-purple);
+  background: rgba(108, 92, 231, 0.08);
+  box-shadow: var(--glow-purple);
+  animation-play-state: paused;
+}
+
+.tech-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-family: var(--font-en);
+  font-weight: 700;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.tech-icon.ts { color: #3178c6; }
+.tech-icon.py { color: #f7df1e; }
+.tech-icon.rs { color: #dea584; }
+.tech-icon.react { color: #61dafb; }
+.tech-icon.node { color: #68a063; }
+.tech-icon.aws { color: #ff9900; }
+.tech-icon.docker { color: #2496ed; }
+.tech-icon.k8s { color: #326ce5; }
+.tech-icon.pg { color: #336791; }
+.tech-icon.tf { color: #7b42bc; }
+.tech-icon.go { color: #00add8; }
+.tech-icon.gcp { color: #4285f4; }
+
+.tech-item span {
+  font-size: 0.8rem;
+  font-family: var(--font-en);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   STATS / COUNTER
+   ============================================ */
+.stats-section {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, rgba(108, 92, 231, 0.08), rgba(0, 210, 255, 0.05));
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stat-item {
+  padding: 1.5rem;
+}
+
+.stat-number {
+  font-family: var(--font-en);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+}
+
+.stat-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-en);
+  margin-top: 0.2rem;
+}
+
+/* ============================================
+   WORKS / PORTFOLIO
+   ============================================ */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.work-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+
+.work-card:hover {
+  border-color: var(--accent-purple);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.work-thumbnail {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.work-thumbnail-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-en);
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.work-thumbnail-bg.gradient-1 {
+  background: linear-gradient(135deg, #1a0a3e, #2d1b69, #0a2a4a);
+  color: rgba(108, 92, 231, 0.3);
+}
+
+.work-thumbnail-bg.gradient-2 {
+  background: linear-gradient(135deg, #0a1a2a, #0a2a3a, #1a0a3e);
+  color: rgba(0, 210, 255, 0.3);
+}
+
+.work-thumbnail-bg.gradient-3 {
+  background: linear-gradient(135deg, #1a0a2a, #2a0a2a, #0a1a2a);
+  color: rgba(232, 67, 147, 0.3);
+}
+
+.work-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 10, 26, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.work-card:hover .work-overlay {
+  opacity: 1;
+}
+
+.work-info {
+  padding: 1.5rem;
+}
+
+.work-category {
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.5rem;
+}
+
+.work-info h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.work-info p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.work-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.work-tech span {
+  font-family: var(--font-en);
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  background: rgba(0, 210, 255, 0.1);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 210, 255, 0.15);
+}
+
+/* ============================================
+   TEAM
+   ============================================ */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.4s;
+}
+
+.team-card:hover {
+  border-color: var(--accent-purple);
+  transform: translateY(-5px);
+  box-shadow: var(--glow-purple);
+}
+
+.team-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  color: #fff;
+  font-family: var(--font-en);
+}
+
+.team-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.team-role {
+  font-family: var(--font-en);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+}
+
+.team-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ============================================
+   CONTACT
+   ============================================ */
+.contact-section {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 6rem 0;
+}
+
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact-info h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.contact-info p {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.contact-detail-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(108, 92, 231, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-purple);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.contact-detail-text span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: var(--font-en);
+}
+
+.contact-detail-text a,
+.contact-detail-text p {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.contact-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  padding: 3rem 2rem 2rem;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-logo {
+  font-family: var(--font-en);
+  font-size: 1.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--accent-cyan);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-bottom p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-en);
+}
+
+.back-to-portfolio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  font-weight: 500;
+  transition: all 0.3s;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  border-radius: 6px;
+}
+
+.back-to-portfolio:hover {
+  background: rgba(0, 210, 255, 0.1);
+  box-shadow: var(--glow-cyan);
+  transform: translateX(-3px);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: rgba(10, 10, 26, 0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    transition: right 0.4s;
+    border-left: 1px solid var(--border-color);
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .code-decoration {
+    display: none;
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .works-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 5rem 1.5rem 3rem;
+  }
+
+  .section {
+    padding: 4rem 1.5rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .glitch {
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   SCANLINE EFFECT (SUBTLE)
+   ============================================ */
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  opacity: 0.4;
+}
+
+/* ============================================
+   GEOMETRIC DECORATIONS
+   ============================================ */
+.geo-element {
+  position: absolute;
+  border: 1px solid rgba(108, 92, 231, 0.15);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.geo-element.circle {
+  border-radius: 50%;
+}
+
+.geo-element.spin {
+  animation: geoSpin 20s linear infinite;
+}
+
+@keyframes geoSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Terminal-style code block */
+.terminal-block {
+  background: rgba(10, 10, 26, 0.8);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  font-family: var(--font-en);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal-block::before {
+  content: '$ ';
+  color: var(--accent-cyan);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 0.8rem;
+}
+
+.terminal-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.terminal-dots span:nth-child(1) { background: #ff5f57; }
+.terminal-dots span:nth-child(2) { background: #febc2e; }
+.terminal-dots span:nth-child(3) { background: #28c840; }
+</style>
+</head>
+<body>
+
+<!-- Scanline overlay -->
+<div class="scanline"></div>
+
+<!-- Matrix background -->
+<div class="matrix-bg" id="matrixBg"></div>
+
+<!-- Grid overlay -->
+<div class="grid-overlay"></div>
+
+<!-- ============================================
+     NAVBAR
+     ============================================ -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">NexTech<span>Solutions</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#services">サービス</a>
+    <a href="#tech">テクノロジー</a>
+    <a href="#works">実績</a>
+    <a href="#team">チーム</a>
+    <a href="#contact">お問い合わせ</a>
+  </div>
+  <div class="nav-toggle" id="navToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero" id="hero">
+  <!-- Code decoration left -->
+  <div class="code-decoration left">
+const future = async () => {
+  const tech = await import('./ai');
+  const cloud = new CloudArch();
+  return transform(world);
+};
+  </div>
+
+  <!-- Code decoration right -->
+  <div class="code-decoration right">
+interface Solution {
+  innovation: boolean;
+  scalable: true;
+  impact: 'massive';
+}
+  </div>
+
+  <!-- Geometric elements -->
+  <div class="geo-element circle spin" style="width:300px;height:300px;top:10%;right:-5%;opacity:0.3;"></div>
+  <div class="geo-element spin" style="width:200px;height:200px;bottom:15%;left:-3%;opacity:0.2;transform:rotate(45deg);"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge reveal">// BUILDING THE FUTURE</div>
+    <h1 class="glitch reveal" data-text="NexTech Solutions">NexTech Solutions</h1>
+    <div class="hero-typing reveal">
+      <span id="typingText"></span><span class="cursor"></span>
+    </div>
+    <p class="hero-desc reveal">
+      テクノロジーの力で、ビジネスの未来を切り拓く。<br>
+      Web開発・AI・クラウドの統合ソリューションで、<br>
+      あなたのビジョンを現実にします。
+    </p>
+    <div class="hero-buttons reveal">
+      <a href="#contact" class="btn btn-primary">お問い合わせ &rarr;</a>
+      <a href="#works" class="btn btn-outline">実績を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SERVICES
+     ============================================ -->
+<section class="section" id="services">
+  <div class="reveal">
+    <p class="section-label">// Services</p>
+    <h2 class="section-title">提供<span class="gradient">サービス</span></h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">最新技術と確かな実装力で、あらゆるデジタル課題を解決します。</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon purple">&#9883;</div>
+      <h3>Web開発</h3>
+      <p>高性能なWebアプリケーション・コーポレートサイト・ECサイトを設計・開発。モダンなフレームワークで最適なUXを実現します。</p>
+      <div class="service-tags">
+        <span class="service-tag">React</span>
+        <span class="service-tag">Next.js</span>
+        <span class="service-tag">TypeScript</span>
+        <span class="service-tag">Node.js</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon cyan">&#9881;</div>
+      <h3>AI / 機械学習</h3>
+      <p>自然言語処理・画像認識・予測モデルの構築から、LLMを活用した業務自動化まで。AIでビジネスプロセスを革新します。</p>
+      <div class="service-tags">
+        <span class="service-tag">Python</span>
+        <span class="service-tag">TensorFlow</span>
+        <span class="service-tag">LLM</span>
+        <span class="service-tag">MLOps</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon pink">&#9729;</div>
+      <h3>クラウドインフラ</h3>
+      <p>AWS・GCP・Azureのマルチクラウド設計から、コンテナオーケストレーション、IaCによる自動化まで対応します。</p>
+      <div class="service-tags">
+        <span class="service-tag">AWS</span>
+        <span class="service-tag">GCP</span>
+        <span class="service-tag">Docker</span>
+        <span class="service-tag">Kubernetes</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon purple">&#128274;</div>
+      <h3>セキュリティ</h3>
+      <p>脆弱性診断・ペネトレーションテスト・セキュリティアーキテクチャの設計。ゼロトラストの思想でシステムを堅牢にします。</p>
+      <div class="service-tags">
+        <span class="service-tag">Zero Trust</span>
+        <span class="service-tag">OWASP</span>
+        <span class="service-tag">SOC2</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon cyan">&#128241;</div>
+      <h3>モバイル開発</h3>
+      <p>iOS・Androidのクロスプラットフォーム開発。ネイティブパフォーマンスとWeb技術のハイブリッドで効率的に開発します。</p>
+      <div class="service-tags">
+        <span class="service-tag">React Native</span>
+        <span class="service-tag">Flutter</span>
+        <span class="service-tag">Swift</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon pink">&#128202;</div>
+      <h3>データ分析・BI</h3>
+      <p>データパイプラインの構築からダッシュボード設計まで。データドリブンな意思決定を支援する基盤を提供します。</p>
+      <div class="service-tags">
+        <span class="service-tag">BigQuery</span>
+        <span class="service-tag">Tableau</span>
+        <span class="service-tag">dbt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     TECH STACK
+     ============================================ -->
+<section class="tech-section" id="tech">
+  <div class="tech-inner">
+    <div class="reveal">
+      <p class="section-label">// Tech Stack</p>
+      <h2 class="section-title">テクノロジー<span class="gradient">スタック</span></h2>
+      <div class="section-divider"></div>
+      <p class="section-desc">最先端のツールとフレームワークを駆使し、最適なソリューションを構築します。</p>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tech-item reveal">
+        <div class="tech-icon ts">TS</div>
+        <span>TypeScript</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon py">Py</div>
+        <span>Python</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon rs">Rs</div>
+        <span>Rust</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon go">Go</div>
+        <span>Go</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon react">Re</div>
+        <span>React</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon node">No</div>
+        <span>Node.js</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon aws">AW</div>
+        <span>AWS</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon gcp">GC</div>
+        <span>GCP</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon docker">Dk</div>
+        <span>Docker</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon k8s">K8</div>
+        <span>Kubernetes</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon pg">PG</div>
+        <span>PostgreSQL</span>
+      </div>
+      <div class="tech-item reveal">
+        <div class="tech-icon tf">TF</div>
+        <span>Terraform</span>
+      </div>
+    </div>
+
+    <div class="terminal-block reveal">
+      <div class="terminal-dots">
+        <span></span><span></span><span></span>
+      </div>
+      nextech deploy --stack=full --env=production --scale=auto
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     STATS
+     ============================================ -->
+<section class="stats-section" id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="350" data-suffix="+">0</div>
+      <div class="stat-label">プロジェクト完了</div>
+      <div class="stat-sub">Projects Delivered</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="120" data-suffix="">0</div>
+      <div class="stat-label">エンジニア在籍</div>
+      <div class="stat-sub">Engineers</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="99" data-suffix=".9%">0</div>
+      <div class="stat-label">稼働率</div>
+      <div class="stat-sub">Uptime SLA</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="15" data-suffix="">0</div>
+      <div class="stat-label">設立年数</div>
+      <div class="stat-sub">Years of Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     WORKS
+     ============================================ -->
+<section class="section" id="works">
+  <div class="reveal">
+    <p class="section-label">// Works</p>
+    <h2 class="section-title">開発<span class="gradient">実績</span></h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">多様な業界のクライアントと共に、革新的なプロダクトを生み出してきました。</p>
+  </div>
+
+  <div class="works-grid">
+    <a href="./projects/fintech-payment.html" class="work-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="work-thumbnail">
+        <div class="work-thumbnail-bg gradient-1">FINTECH</div>
+        <div class="work-overlay">
+          <span class="btn btn-outline" style="font-size:0.8rem;padding:0.5rem 1rem;">詳細を見る</span>
+        </div>
+      </div>
+      <div class="work-info">
+        <p class="work-category">FinTech</p>
+        <h3>次世代決済プラットフォーム</h3>
+        <p>大手金融機関向けのリアルタイム決済システム。毎秒10万トランザクションを処理する高可用性アーキテクチャを設計・実装。</p>
+        <div class="work-tech">
+          <span>Go</span><span>Kubernetes</span><span>Redis</span><span>gRPC</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="./projects/medical-ai.html" class="work-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="work-thumbnail">
+        <div class="work-thumbnail-bg gradient-2">AI / ML</div>
+        <div class="work-overlay">
+          <span class="btn btn-outline" style="font-size:0.8rem;padding:0.5rem 1rem;">詳細を見る</span>
+        </div>
+      </div>
+      <div class="work-info">
+        <p class="work-category">Healthcare AI</p>
+        <h3>医療画像AI診断システム</h3>
+        <p>ディープラーニングを活用した医療画像解析。放射線科医の診断精度を92%から98.5%に向上させたAIアシスタント。</p>
+        <div class="work-tech">
+          <span>Python</span><span>PyTorch</span><span>DICOM</span><span>AWS</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="./projects/enterprise-saas.html" class="work-card reveal" style="text-decoration:none;color:inherit;">
+      <div class="work-thumbnail">
+        <div class="work-thumbnail-bg gradient-3">SaaS</div>
+        <div class="work-overlay">
+          <span class="btn btn-outline" style="font-size:0.8rem;padding:0.5rem 1rem;">詳細を見る</span>
+        </div>
+      </div>
+      <div class="work-info">
+        <p class="work-category">Enterprise SaaS</p>
+        <h3>統合プロジェクト管理ツール</h3>
+        <p>50万ユーザーが利用するエンタープライズ向けPM/タスク管理SaaS。リアルタイムコラボレーションとAI自動タスク割り当て機能を搭載。</p>
+        <div class="work-tech">
+          <span>React</span><span>TypeScript</span><span>GraphQL</span><span>PostgreSQL</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================
+     TEAM
+     ============================================ -->
+<section class="section" id="team">
+  <div class="reveal">
+    <p class="section-label">// Team</p>
+    <h2 class="section-title">コア<span class="gradient">メンバー</span></h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">各分野のエキスパートが集結。多様なバックグラウンドが最強のチームを作ります。</p>
+  </div>
+
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">TK</div>
+      <h3>高橋 健太</h3>
+      <p class="team-role">CEO / Co-Founder</p>
+      <p>元Google Japan エンジニア。15年以上の開発経験を持ち、100以上のプロジェクトをリード。</p>
+    </div>
+
+    <div class="team-card reveal">
+      <div class="team-avatar">SM</div>
+      <h3>鈴木 真理子</h3>
+      <p class="team-role">CTO / Co-Founder</p>
+      <p>元Amazon Web Services ソリューションアーキテクト。クラウドネイティブ設計のスペシャリスト。</p>
+    </div>
+
+    <div class="team-card reveal">
+      <div class="team-avatar">YN</div>
+      <h3>山田 直樹</h3>
+      <p class="team-role">VP of AI / ML</p>
+      <p>東京大学AI研究所 出身。論文発表多数。医療・金融分野でのAI実装に強みを持つ。</p>
+    </div>
+
+    <div class="team-card reveal">
+      <div class="team-avatar">AK</div>
+      <h3>秋山 佳子</h3>
+      <p class="team-role">Head of Design</p>
+      <p>元Apple Design Team所属。人間中心設計のアプローチで、直感的なUIを生み出し続ける。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CONTACT
+     ============================================ -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal-left">
+      <p class="section-label">// Contact</p>
+      <h2>お問い合わせ</h2>
+      <div class="section-divider"></div>
+      <p>プロジェクトのご相談、お見積もり、技術的なご質問など、<br>お気軽にお問い合わせください。</p>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">&#9993;</div>
+        <div class="contact-detail-text">
+          <span>Email</span>
+          <a href="mailto:info@nextech-solutions.jp">info@nextech-solutions.jp</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">&#9742;</div>
+        <div class="contact-detail-text">
+          <span>Phone</span>
+          <p>03-1234-5678</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">&#9872;</div>
+        <div class="contact-detail-text">
+          <span>Address</span>
+          <p>東京都渋谷区神宮前5-12-8<br>NexTechタワー 15F</p>
+        </div>
+      </div>
+
+      <div class="terminal-block" style="margin-top:2rem;">
+        <div class="terminal-dots">
+          <span></span><span></span><span></span>
+        </div>
+        curl -X POST api.nextech.jp/contact --data '{"message": "hello"}'
+      </div>
+    </div>
+
+    <form class="contact-form reveal-right" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>お名前 *</label>
+          <input type="text" placeholder="山田 太郎" required>
+        </div>
+        <div class="form-group">
+          <label>メールアドレス *</label>
+          <input type="email" placeholder="you@example.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>会社名</label>
+        <input type="text" placeholder="株式会社〇〇">
+      </div>
+      <div class="form-group">
+        <label>ご相談内容</label>
+        <select>
+          <option value="">選択してください</option>
+          <option>Web開発</option>
+          <option>AI / 機械学習</option>
+          <option>クラウドインフラ</option>
+          <option>セキュリティ</option>
+          <option>モバイル開発</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>メッセージ *</label>
+        <textarea placeholder="プロジェクトの概要やご要望をお聞かせください" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+        送信する &rarr;
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">NexTech Solutions</div>
+    <div class="footer-links">
+      <a href="#services">サービス</a>
+      <a href="#tech">テクノロジー</a>
+      <a href="#works">実績</a>
+      <a href="#team">チーム</a>
+      <a href="#contact">お問い合わせ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 NexTech Solutions Inc. All Rights Reserved.</p>
+    <a href="../index.html" class="back-to-portfolio">&larr; Back to Portfolio</a>
+  </div>
+</footer>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ========================================
+     MATRIX BACKGROUND
+     ======================================== */
+  function initMatrix() {
+    var container = document.getElementById('matrixBg');
+    if (!container) return;
+    var chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノ<>{}[]/*+-=';
+    var columns = Math.floor(window.innerWidth / 40);
+
+    for (var i = 0; i < columns; i++) {
+      var col = document.createElement('div');
+      col.className = 'matrix-column';
+      col.style.left = (i * 40 + Math.random() * 20) + 'px';
+      col.style.animationDuration = (8 + Math.random() * 15) + 's';
+      col.style.animationDelay = (-Math.random() * 20) + 's';
+      col.style.fontSize = (10 + Math.random() * 8) + 'px';
+
+      var text = '';
+      var length = 15 + Math.floor(Math.random() * 25);
+      for (var j = 0; j < length; j++) {
+        text += chars.charAt(Math.floor(Math.random() * chars.length)) + '\n';
+      }
+      col.textContent = text;
+      container.appendChild(col);
+    }
+  }
+
+  /* ========================================
+     TYPING ANIMATION
+     ======================================== */
+  function initTyping() {
+    var el = document.getElementById('typingText');
+    if (!el) return;
+
+    var words = ['Innovation.', 'Technology.', 'Future.', 'Solutions.', 'Excellence.'];
+    var wordIndex = 0;
+    var charIndex = 0;
+    var isDeleting = false;
+    var typeSpeed = 100;
+
+    function type() {
+      var current = words[wordIndex];
+
+      if (isDeleting) {
+        el.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+        typeSpeed = 50;
+      } else {
+        el.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+        typeSpeed = 100;
+      }
+
+      if (!isDeleting && charIndex === current.length) {
+        typeSpeed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        typeSpeed = 400;
+      }
+
+      setTimeout(type, typeSpeed);
+    }
+
+    type();
+  }
+
+  /* ========================================
+     NAVBAR SCROLL
+     ======================================== */
+  function initNavbar() {
+    var navbar = document.getElementById('navbar');
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    if (toggle && links) {
+      toggle.addEventListener('click', function() {
+        toggle.classList.toggle('active');
+        links.classList.toggle('active');
+      });
+
+      // Close menu on link click
+      var navAnchors = links.querySelectorAll('a');
+      for (var i = 0; i < navAnchors.length; i++) {
+        navAnchors[i].addEventListener('click', function() {
+          toggle.classList.remove('active');
+          links.classList.remove('active');
+        });
+      }
+    }
+  }
+
+  /* ========================================
+     SCROLL REVEAL
+     ======================================== */
+  function initReveal() {
+    var reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    function checkReveal() {
+      var windowHeight = window.innerHeight;
+
+      for (var i = 0; i < reveals.length; i++) {
+        var el = reveals[i];
+        var top = el.getBoundingClientRect().top;
+        var revealPoint = 120;
+
+        if (top < windowHeight - revealPoint) {
+          el.classList.add('visible');
+        }
+      }
+    }
+
+    window.addEventListener('scroll', checkReveal);
+    window.addEventListener('resize', checkReveal);
+    // Initial check
+    checkReveal();
+  }
+
+  /* ========================================
+     COUNTER ANIMATION
+     ======================================== */
+  function initCounters() {
+    var counters = document.querySelectorAll('.stat-number');
+    var hasAnimated = new Set();
+
+    function animateCounter(el) {
+      var target = parseInt(el.getAttribute('data-target'), 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      var duration = 2000;
+      var start = 0;
+      var startTime = null;
+
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        var progress = Math.min((timestamp - startTime) / duration, 1);
+        // easeOutQuart
+        var eased = 1 - Math.pow(1 - progress, 4);
+        var current = Math.floor(eased * target);
+
+        el.textContent = current + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = target + suffix;
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function checkCounters() {
+      var windowHeight = window.innerHeight;
+
+      for (var i = 0; i < counters.length; i++) {
+        var el = counters[i];
+        if (hasAnimated.has(el)) continue;
+
+        var top = el.getBoundingClientRect().top;
+        if (top < windowHeight - 100) {
+          hasAnimated.add(el);
+          animateCounter(el);
+        }
+      }
+    }
+
+    window.addEventListener('scroll', checkCounters);
+    checkCounters();
+  }
+
+  /* ========================================
+     SMOOTH SCROLL (fallback)
+     ======================================== */
+  function initSmoothScroll() {
+    var anchors = document.querySelectorAll('a[href^="#"]');
+
+    for (var i = 0; i < anchors.length; i++) {
+      anchors[i].addEventListener('click', function(e) {
+        var href = this.getAttribute('href');
+        if (href === '#') return;
+
+        var target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          var offsetTop = target.getBoundingClientRect().top + window.pageYOffset - 80;
+          window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+          });
+        }
+      });
+    }
+  }
+
+  /* ========================================
+     FORM HANDLER
+     ======================================== */
+  window.handleSubmit = function(e) {
+    e.preventDefault();
+    var btn = e.target.querySelector('button[type="submit"]');
+    var originalText = btn.innerHTML;
+    btn.innerHTML = '送信中...';
+    btn.disabled = true;
+
+    setTimeout(function() {
+      btn.innerHTML = '送信完了！ &#10003;';
+      btn.style.background = 'linear-gradient(135deg, #00b894, #00d2ff)';
+
+      setTimeout(function() {
+        btn.innerHTML = originalText;
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 2500);
+    }, 1500);
+  };
+
+  /* ========================================
+     SERVICE CARD TILT (subtle)
+     ======================================== */
+  function initCardTilt() {
+    var cards = document.querySelectorAll('.service-card');
+
+    for (var i = 0; i < cards.length; i++) {
+      (function(card) {
+        card.addEventListener('mousemove', function(e) {
+          var rect = card.getBoundingClientRect();
+          var x = e.clientX - rect.left;
+          var y = e.clientY - rect.top;
+          var centerX = rect.width / 2;
+          var centerY = rect.height / 2;
+          var rotateX = (y - centerY) / 20;
+          var rotateY = (centerX - x) / 20;
+
+          card.style.transform = 'translateY(-5px) perspective(1000px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+          card.style.transform = '';
+        });
+      })(cards[i]);
+    }
+  }
+
+  /* ========================================
+     INIT
+     ======================================== */
+  document.addEventListener('DOMContentLoaded', function() {
+    initMatrix();
+    initTyping();
+    initNavbar();
+    initReveal();
+    initCounters();
+    initSmoothScroll();
+    initCardTilt();
+  });
+
+})();
+</script>
+</body>
+</html>
